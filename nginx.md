@@ -7,3 +7,5 @@ $response->headers->set('X-Accel-Buffering', 'no');
 ~~~
 
 Alternatively, you can tweak the [fastcgi cache parameters](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_buffers) within nginx config.
+
+See [original issue](https://github.com/maennchen/ZipStream-PHP/issues/77).
