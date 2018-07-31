@@ -9,19 +9,19 @@ use ZipStream\Option\Archive as ArchiveOptions;
 require_once 'vendor/autoload.php';
 
 $opt = new ArchiveOptions();
-// define output stream (argument is of type resource)
+// Define output stream (argument is of type resource)
 $opt->setOutputStream($fd);
-// set the deflate level (default is 6)
+// Set the deflate level (default is 6)
 $opt->setDeflateLevel(6);
-// add a comment to the zip file
+// Add a comment to the zip file
 $opt->setComment('This is a comment.');
-// size, in bytes, of the largest file to try and load into memory (used by addFileFromPath()).  Large files may also be compressed differently; see the 'largeFileMethod' option.
+// Size, in bytes, of the largest file to try and load into memory (used by addFileFromPath()).  Large files may also be compressed differently; see the 'largeFileMethod' option.
 $opt->setLargeFileSize(30000000);
 // How to handle large files.  Legal values are ZipStream::METHOD_STORE (the default), or ZipStream::METHOD_DEFLATE. Store sends the file raw and is significantly faster, while ZipStream::METHOD_DEFLATE compresses the file and is much, much slower. Note that deflate must compress the file twice and is extremely slow.
 $opt->setLargeFileMethod(ZipStream::METHOD_STORE);
-// send http headers (default is false)
+// Send http headers (default is false)
 $opt->setSendHttpHeaders(false);
-// enable zip64 extension, allowing very large archives (> 4Gb or file count > 64k)
+// Enable zip64 extension, allowing very large archives (> 4Gb or file count > 64k)
 // default is true
 $opt->setEnableZip64 = true;
 // Enable streaming files with single read where general purpose bit 3 indicates local file header contain zero values in crc and size fields, these appear only after file contents in data descriptor block. Default is false. Set to true if your input stream is remote (used with addFileFromStream()).
@@ -30,8 +30,8 @@ $opt->setZeroHeader = false;
 $opt->setStatFiles = true;
 // HTTP Content-Disposition.  Defaults to 'attachment', where FILENAME is the specified filename. Note that this does nothing if you are not sending HTTP headers.
 $opt->setContentDisposition = 'attachment';
-// set the content type (does nothing if you are not sending HTTP headers)
+// Set the content type (does nothing if you are not sending HTTP headers)
 $opt->setContentType = 'application/x-zip';
 
-// and after you pass the object to the ZipStream instance
+// Now that everything is set you can pass the options to the ZipStream instance
 $zip = new ZipStream('example.zip', $opt);
