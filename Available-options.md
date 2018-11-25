@@ -22,8 +22,9 @@ $opt->setComment('This is a comment.');
 // Size, in bytes, of the largest file to try and load into memory (used by addFileFromPath()).  Large files may also be compressed differently; see the 'largeFileMethod' option.
 $opt->setLargeFileSize(30000000);
 
-// How to handle large files.  Legal values are ZipStream::METHOD_STORE (the default), or ZipStream::METHOD_DEFLATE. Store sends the file raw and is significantly faster, while ZipStream::METHOD_DEFLATE compresses the file and is much, much slower. Note that deflate must compress the file twice and is extremely slow.
-$opt->setLargeFileMethod(ZipStream::METHOD_STORE);
+// How to handle large files.  Legal values are STORE (the default), or DEFLATE. Store sends the file raw and is significantly faster, while DEFLATE compresses the file and is much, much slower. Note that deflate must compress the file twice and is extremely slow.
+$opt->setLargeFileMethod(ZipStream\Option\Method::STORE());
+$opt->setLargeFileMethod(ZipStream\Option\Method::DEFLATE());
 
 // Send http headers (default is false)
 $opt->setSendHttpHeaders(false);
