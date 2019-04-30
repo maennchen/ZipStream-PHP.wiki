@@ -70,3 +70,9 @@ In the above example, files on AWS S3 are being streamed from S3 to the Symfony 
 For the above use case you will need to have installed [aws/aws-sdk-php-symfony](https://github.com/aws/aws-sdk-php-symfony) to support accessing S3 objects in your Symfony web application. This is not required for locally stored files on you server you intend to stream via ZipStream.
 
 See official Symfony documentation for details on [Symfony's StreamedResponse (Symfony\Component\HttpFoundation\StreamedResponse)](https://symfony.com/doc/current/components/http_foundation.html#streaming-a-response)
+
+Note from [S3 documentation](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/s3-stream-wrapper.html):
+
+> Streams opened in "r" mode only allow data to be read from the stream, and are not seekable by default. This is so that data can be downloaded from Amazon S3 in a truly streaming manner, where previously read bytes do not need to be buffered into memory. If you need a stream to be seekable, you can pass seekable into the stream context options of a function.
+
+Make sure to configure your S3 context correctly!
