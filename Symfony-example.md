@@ -30,15 +30,13 @@ public function zipStreamAction()
     //using StreamedResponse to wrap ZipStream functionality for files on AWS s3.
     $response = new StreamedResponse(function() use($s3keys, $s3Client)
     {
-
         // Define suitable options for ZipStream Archive.
-        $opt = array(
-                'comment' => 'test zip file.',
-                'content_type' => 'application/octet-stream'
-              );
+        $options = new \ZipStream\Option\Archive();
+        $options->setContentType('application/octet-stream');
+        $options->setComment('test zip file.');
 
         //initialise zipstream with output zip filename and options.
-        $zip = new ZipStream\ZipStream('test.zip', $opt);
+        $zip = new ZipStream\ZipStream('test.zip', $options);
 
         //loop keys - useful for multiple files
         foreach ($s3keys as $key) {
