@@ -77,7 +77,7 @@ Make sure to configure your S3 context correctly!
 
 # Uploading a file
 
-You need to add correct permissions (see #120); example code:
+You need to add correct permissions (see [#120](https://github.com/maennchen/ZipStream-PHP/issues/120)); example code:
 
 ~~~php
 $path = "s3://{$adapter->getBucket()}/{$this->getArchivePath()}";
