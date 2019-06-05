@@ -74,3 +74,18 @@ Note from [S3 documentation](https://docs.aws.amazon.com/sdk-for-php/v3/develope
 > Streams opened in "r" mode only allow data to be read from the stream, and are not seekable by default. This is so that data can be downloaded from Amazon S3 in a truly streaming manner, where previously read bytes do not need to be buffered into memory. If you need a stream to be seekable, you can pass seekable into the stream context options of a function.
 
 Make sure to configure your S3 context correctly!
+
+# Uploading a file
+
+You need to add correct permissions (see #120); example code:
+
+~~~php
+$path = "s3://{$adapter->getBucket()}/{$this->getArchivePath()}";
+
+// the important bit
+$outputContext = stream_context_create([
+    's3' => ['ACL' => 'public-read'],
+]);
+
+fopen($path, 'w', null, $outputContext);
+~~~
