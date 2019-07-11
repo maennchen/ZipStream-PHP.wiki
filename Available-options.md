@@ -48,5 +48,9 @@ $opt->setStatFiles(true);
 // default is true
 $opt->setEnableZip64(true);
 
+// Flush output buffer after every write
+// default is false
+$opt->setFlushOutput(true);
+
 // Now that everything is set you can pass the options to the ZipStream instance
 $zip = new ZipStream('example.zip', $opt);
