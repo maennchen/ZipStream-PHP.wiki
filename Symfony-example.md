@@ -33,6 +33,8 @@ public function zipStreamAction()
         // Define suitable options for ZipStream Archive.
         $options = new \ZipStream\Option\Archive();
         $options->setContentType('application/octet-stream');
+        // this is needed to prevent issues with truncated zip files
+        $options->setZeroHeader(true);
         $options->setComment('test zip file.');
 
         //initialise zipstream with output zip filename and options.
