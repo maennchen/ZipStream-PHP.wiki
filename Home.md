@@ -8,6 +8,9 @@ You'll find here advanced documentation on the usage of this library.
 
 * [Usage With FlySystem](FlySystem-example)
 
+* [Usage with PSR-7 Streams](Usage-with-PSR-7-Streams)
+
 * [Fix nginx caching issue](https://github.com/maennchen/ZipStream-PHP/wiki/nginx)
 
 * [Fix issue with Varnish](Varnish)
+
