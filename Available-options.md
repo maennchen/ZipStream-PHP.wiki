@@ -13,7 +13,7 @@ $opt = new ArchiveOptions();
 // Define output stream (argument is of type resource)
 $opt->setOutputStream($fd);
 
-// Set the deflate level (default is 6)
+// Set the deflate level (default is 6; use -1 to disable it)
 $opt->setDeflateLevel(6);
 
 // Add a comment to the zip file
