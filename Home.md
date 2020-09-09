@@ -6,6 +6,8 @@ You'll find here advanced documentation on the usage of this library.
 
 * [Use ZipStream-PHP with S3 buckets in Symfony](Symfony-example)
 
+* [Stream Zip to S3 bucket](Stream-S3)
+
 * [Usage With FlySystem](FlySystem-example)
 
 * [Usage with PSR-7 Streams](Usage-with-PSR-7-Streams)
