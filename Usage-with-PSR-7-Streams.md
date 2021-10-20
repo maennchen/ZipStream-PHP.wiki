@@ -12,9 +12,7 @@ ZipStream-PHP supports working with these streams with the function `addFileFrom
 ## Example
 
 ~~~php
-// create a temporary file stream and write text to it
-$fp = tmpfile();
-fwrite($fp, 'The quick brown fox jumped over the lazy dog.');
+$stream = $response->getBody();
 // add a file named 'streamfile.txt' from the content of the stream
-$zip->addFileFromPsr7Stream('streamfile.txt', $fp);
+$zip->addFileFromPsr7Stream('streamfile.txt', $stream);
 ~~~
