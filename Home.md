@@ -16,3 +16,5 @@ You'll find here advanced documentation on the usage of this library.
 
 * [Fix issue with Varnish](Varnish)
 
+* [Adding Content-Length header](ContentLength)
+
