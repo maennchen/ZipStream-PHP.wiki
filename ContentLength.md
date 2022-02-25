@@ -7,18 +7,14 @@ The API mimics the API of ZipStream.
 ```php
 class Zip
 {
-  /** @var \ZipStream\ZipStream */
-  private $zip;
+  /** @var string */
+  private $name;
 
   private $files = [];
 
   public function __construct($name)
   {
-    $options = new \ZipStream\Option\Archive();
-    $options->setSendHttpHeaders(true);
-    $options->setEnableZip64(false);
-    $options->setDeflateLevel(-1);
-    $this->zip = new \ZipStream\ZipStream($name, $options);
+    $this->name = $name;
   }
 
   public function addFile($name, $data)
@@ -35,7 +31,7 @@ class Zip
   {
     $estimate = 22;
     foreach ($this->files as $file) {
-      $estimate += 122 + 2 * strlen($file['name']);
+      $estimate += 76 + 2 * strlen($file['name']);
       if ($file['type'] === 'addFile') {
         $estimate += strlen($file['data']);
       }
@@ -49,17 +45,24 @@ class Zip
   public function finish()
   {
     header('Content-Length: ' . $this->getEstimate());
+    $options = new \ZipStream\Option\Archive();
+    $options->setSendHttpHeaders(true);
+    $options->setEnableZip64(false);
+    $options->setDeflateLevel(-1);
+    $zip = new \ZipStream\ZipStream($this->name, $options);
+
     $fileOptions = new \ZipStream\Option\File();
     $fileOptions->setMethod(\ZipStream\Option\Method::STORE());
     foreach ($this->files as $file) {
       if ($file['type'] === 'addFile') {
-        $this->zip->addFile($file['name'], $file['data'], $fileOptions);
+        $zip->addFile($file['name'], $file['data'], $fileOptions);
       }
       if ($file['type'] === 'addFileFromPath') {
-        $this->zip->addFileFromPath($file['name'], $file['path'], $fileOptions);
+        $zip->addFileFromPath($file['name'], $file['path'], $fileOptions);
       }
     }
-    $this->zip->finish();
+    $zip->finish();
+    exit;
   }
 }
 ```
